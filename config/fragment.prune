@@ -1140,7 +1140,7 @@ CONFIG_CRYPTO_BLAKE2B=n
 CONFIG_CRYPTO_LZO=n
 CONFIG_CRYPTO_LZ4HC=n
 CONFIG_CRYPTO_ZSTD=n
-CONFIG_XZ_DEC=n
+CONFIG_XZ_DEC=m
 
 # IPv6: keep core IPv6, firewalling, forwarding, and common tunnels.
 CONFIG_IPV6_MIP6=n
