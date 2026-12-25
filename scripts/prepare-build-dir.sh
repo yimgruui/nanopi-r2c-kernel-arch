@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
 ALARM_CONFIG="$BUILD/alarm.config"
 ALARM_VERSION_FILE="${ALARM_VERSION_FILE:-$BUILD/alarm-version.env}"
-ALARM_SOURCE_SUMS="${ALARM_SOURCE_SUMS:-$BUILD/alarm-source-md5.txt}"
+ALARM_SOURCE_SUMS="${ALARM_SOURCE_SUMS:-$BUILD/alarm-source-sums.txt}"
 
 mkdir -p "$BUILD"
 cd "$BUILD"
@@ -64,7 +64,14 @@ for artifact in "${artifacts[@]}"; do
         echo "Error: no expected hash for $artifact in $ALARM_SOURCE_SUMS" >&2
         exit 1
     }
-    actual="$(md5sum "$artifact" | awk '{ print $1 }')"
+    case "${#expected}" in
+        64) actual="$(sha256sum "$artifact" | awk '{ print $1 }')" ;;
+        32) actual="$(md5sum "$artifact" | awk '{ print $1 }')" ;;
+        *)
+            echo "Error: unsupported hash length for $artifact in $ALARM_SOURCE_SUMS" >&2
+            exit 1
+            ;;
+    esac
     if [ "$actual" != "$expected" ]; then
         echo "Error: $artifact hash mismatch" >&2
         echo "       expected $expected" >&2

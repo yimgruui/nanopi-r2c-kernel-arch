@@ -173,12 +173,12 @@ with `IgnorePkg = linux-nanopi-r2c-minimal` until a fixed build is published.
 ## Source Integrity
 
 `linux-*.tar.xz` and `patch-*.xz` are downloaded from kernel.org at build time.
-Both are checked against the `md5sums` that ALARM publishes in its
-`linux-aarch64` PKGBUILD (ALARM does not publish sha256 hashes), and the build
-aborts on any mismatch, including a stale cached download. `scripts/prepare-build-dir.sh`
-then rewrites the generated PKGBUILD with the sha256 of every source actually
-built, so the signed package metadata and the release `SHA256SUMS` carry hashes
-that are stronger than the md5 check and verifiable offline against the tarball.
+Both are checked against the `sha256sums` (or legacy `md5sums`) that ALARM
+publishes in its `linux-aarch64` PKGBUILD, and the build aborts on any mismatch,
+including a stale cached download. `scripts/prepare-build-dir.sh` then rewrites
+the generated PKGBUILD with the sha256 of every source actually built, so the
+signed package metadata and the release `SHA256SUMS` carry hashes that are
+verifiable offline against the tarball.
 
 The five ALARM kernel patches (0001–0005) are intentionally not carried: they
 fix unrelated boards and this profile builds from the same source with its own
